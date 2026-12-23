@@ -510,7 +510,13 @@ See https://github.com/adobe-type-tools/cmap-resources
           const element = document.getElementById(item.id);
           if (element) {
             const val = params.get(item.param);
-            element.textContent = val ? decodeURIComponent(val) : 'Unknown';
+            if (val) {
+              element.textContent = decodeURIComponent(val);
+            } else if (['volumeValue', 'issueValue'].includes(item.id)) {
+              element.closest('.row').style.display = 'none';
+            } else {
+              element.textContent = 'Unknown';
+            }
           }
         });
       });
